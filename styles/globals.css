@@ -1,0 +1,213 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;           /* 헤더 높이 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  background: #2179ca;
+  color: #fff;
+  z-index: 1000;
+}
+
+/* 본문은 헤더 밑에서 시작되도록 */
+main, .content {
+  margin-top: 56px;       /* 헤더 높이만큼 띄우기 */
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* 기본 (PC) */
+.content {
+  display: flex;
+  min-height: calc(100vh - 80px); /* 헤더 제외한 높이 */
+}
+
+/* 왼쪽 전체 (사진+발행처) */
+.left-column {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  background: #fff0f0;
+}
+
+/* PC용 발행처는 보이게 */
+.pc-footer { display: block; }
+.mobile-footer { display: none; }
+
+/* 사진 화면 */
+.sidebar {
+  flex: 1;
+  border: 3px solid red;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* 발행처 */
+.footer {
+  border: 3px solid green;
+  padding: 15px;
+  text-align: center;
+  background: #f1f1f1;
+  margin-top: auto;
+}
+
+/* 본문 */
+.main {
+  border: 3px solid black;
+  flex: 1;
+  padding: 20px;
+  background: #fafafa;
+}
+
+/* 햄버거 버튼 */
+.btn-menu {
+  display: flex;            /* 항상 보이게 */
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;              /* 햄버거 기본 폭 */
+  height: 20px;             /* 햄버거 기본 높이 */
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;            /* header 위에 표시 */
+}
+.btn-menu span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #fff;         /* 흰색 막대 → 파란 header 위에서 보임 */
+  border-radius: 2px;
+  transition: 0.3s;
+}
+/* 햄버거 X자 애니메이션 */
+.btn-menu.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.btn-menu.active span:nth-child(2) {
+  opacity: 0;
+}
+.btn-menu.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+
+/* PC 메뉴 */
+.pc-menu {
+  display: flex;
+  gap: 20px;
+}
+.pc-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+/* 오버레이 */
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.3s;
+  z-index: 998;
+}
+.overlay.active {
+  opacity: 1; visibility: visible;
+}
+
+/* 모바일 메뉴 */
+.mobile-gnb {
+  position: fixed;
+  top: 56px;              /* 헤더 높이만큼 띄움 */
+  right: -100%;
+  width: 80%;
+  max-width: 320px;
+  height: calc(100% - 56px); /* header 제외한 나머지 높이 */
+  background: #fff;
+  box-shadow: -2px 0 6px rgba(0,0,0,0.3);
+  transition: right 0.3s ease;
+  z-index: 999;
+  padding: 20px;
+}
+.mobile-gnb.active {
+  right: 0;
+}
+.mobile-gnb__logo {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-decoration: none;
+  color: #2179ca;
+}
+.mobile-gnb__depth1 {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.mobile-gnb__depth1 li {
+  margin-bottom: 12px;
+}
+.mobile-gnb__depth1 a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+}
+
+
+/* 📱 모바일 (768px 이하) */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;   /* 세로로 쌓기 */
+    min-height: auto;
+  }
+
+  /* 사진 화면은 아예 숨김 */
+  .sidebar {
+    display: none;
+  }
+
+  /* 본문을 발행처보다 먼저 나오게 */
+  .main {
+    order: 1;                 /* 메뉴 다음에 본문 */
+    width: 100%;
+  }
+
+  /* 발행처는 본문 뒤, 가로 100%로 */
+  .left-column {
+    order: 2;                 /* 본문 다음 */
+    width: 100%;
+    background: transparent;  /* 사이드의 배경/자국 제거 */
+    padding: 0;
+  }
+
+  .footer {
+    order: 2;                 /* left-column 안에서 단독 표시 */
+    width: 100%;              /* ✅ 본문과 같은 전체 폭 */
+    margin-top: 0;            /* 위로 밀리지 않게 */
+    border-left: 3px solid green;   /* 원하면 좌우 보더 제거/유지 선택 */
+    border-right: 3px solid green;
+  }
+  .pc-menu {
+    display: none;
+  }
+  .btn-menu {
+    display: flex;
+  }
+  .sidebar { display: none; } /* 사진화면 숨김 */
+
+  .pc-footer { display: none; }      /* PC 전용 발행처 숨김 */
+  .mobile-footer { display: block; } /* 모바일 전용 발행처 표시 */
+}
